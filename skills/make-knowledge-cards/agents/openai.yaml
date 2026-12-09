@@ -1,0 +1,52 @@
+# Agent manifest for runtimes that read agents/openai.yaml.
+name: make-knowledge-cards
+version: 1.0.0
+description: >-
+  Turn pasted article text or a local Markdown/TXT file into 5-8 knowledge
+  cards, one knowledge point per card, with title, core knowledge, plain
+  explanation, and an example or self-test question.
+instructions: SKILL.md
+entrypoint: SKILL.md
+
+tags:
+  - study
+  - notes
+  - knowledge-cards
+  - education
+  - markdown
+
+capabilities:
+  tools:
+    - read_file
+  network: false
+  code_execution: false
+
+inputs:
+  - name: source_text
+    type: text
+    required: false
+    description: Article body pasted directly into the conversation.
+  - name: source_path
+    type: file_path
+    required: false
+    description: Path to a local .md or .txt file.
+    formats:
+      - .md
+      - .txt
+
+outputs:
+  - name: cards
+    type: markdown
+    description: 5-8 cards sharing one template; count may be lower when the source is too thin.
+  - name: cards_file
+    type: file
+    required: false
+    description: Optional <source-name>-knowledge-cards.md written when the user asks to save.
+
+limits:
+  unsupported:
+    - web page fetching
+    - PDF input
+    - Word input
+    - Anki export
+    - graphical card deck
